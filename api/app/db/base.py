@@ -8,4 +8,5 @@
 from app.models import Base
 
 
+# 限定该模块对外公开的名称。
 __all__ = ["Base"]

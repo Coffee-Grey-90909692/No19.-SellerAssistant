@@ -1,4 +1,3 @@
-
 """
 @Author: Grey
 @Time: 2026/12/29
@@ -14,14 +13,19 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.core.config import get_settings
 
 
+# 加载数据库配置。
 settings = get_settings()
 
+
+# 创建 SQLAlchemy Engine，负责管理数据库连接。
 engine = create_engine(
     settings.database_url,
     pool_pre_ping=True,
     pool_recycle=3600,
 )
 
+
+# 创建 Session 工厂，用于生成数据库会话。
 SessionLocal = sessionmaker(
     autocommit=False,
     autoflush=False,

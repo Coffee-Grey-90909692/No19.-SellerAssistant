@@ -1,37 +1,42 @@
-
+# Python 项目元数据
 [project]
 name = "seller-assistant-api"
 version = "0.1.0"
 description = "FastAPI backend for Seller Assistant."
 requires-python = ">=3.12"
+
+# 项目运行依赖
 dependencies = [
-    "alembic",
-    "celery[redis]",
-    "cryptography",
-    "fastapi",
-    "httpx",
-    "langgraph",
-    "langgraph-checkpoint-postgres",
-    "opentelemetry-api",
-    "opentelemetry-exporter-otlp-proto-http",
-    "opentelemetry-sdk",
-    "psycopg[binary,pool]",
-    "pydantic-settings",
-    "pymysql",
-    "python-multipart",
-    "sqlalchemy",
-    "uvicorn[standard]",
+    "alembic",                         # 数据库版本迁移
+    "celery[redis]",                   # 异步任务调度与 Redis 支持
+    "cryptography",                    # 加密相关能力
+    "fastapi",                         # HTTP API 框架
+    "httpx",                            # HTTP 客户端
+    "langgraph",                        # Agent 工作流编排
+    "langgraph-checkpoint-postgres",    # PostgreSQL Checkpoint 存储
+    "opentelemetry-api",                # 链路追踪 API
+    "opentelemetry-exporter-otlp-proto-http", # OTLP HTTP 导出器
+    "opentelemetry-sdk",                # OpenTelemetry SDK
+    "psycopg[binary,pool]",              # PostgreSQL 驱动与连接池
+    "pydantic-settings",                # 环境变量配置管理
+    "pymysql",                          # MySQL 驱动
+    "python-multipart",                 # 文件上传表单解析
+    "sqlalchemy",                       # ORM 与数据库访问
+    "uvicorn[standard]",                # ASGI 应用服务器
 ]
 
+# 开发阶段使用的可选依赖
 [project.optional-dependencies]
 dev = [
-    "pytest",
-    "ruff",
+    "pytest",   # 测试框架
+    "ruff",     # Python 代码检查与格式化
 ]
 
+# Ruff 代码规范
 [tool.ruff]
 line-length = 100
 target-version = "py312"
 
+# pytest 配置
 [tool.pytest.ini_options]
 testpaths = ["tests"]

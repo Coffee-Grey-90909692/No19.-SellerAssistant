@@ -8,6 +8,7 @@
 from fastapi import APIRouter
 
 
+# 创建路由对象，用于集中注册健康检查接口。
 router = APIRouter(tags=["health"])
 
 

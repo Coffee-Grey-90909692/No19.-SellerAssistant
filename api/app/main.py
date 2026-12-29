@@ -14,15 +14,20 @@ from app.core.config import API_DIR, get_settings
 from app.observability import configure_observability
 
 
+# 获取应用配置。
 settings = get_settings()
 
+# 初始化 OpenTelemetry 链路追踪。
 configure_observability()
 
+# 创建上传文件目录。
 uploads_dir = API_DIR / "uploads"
 uploads_dir.mkdir(parents=True, exist_ok=True)
 
+# 创建 FastAPI 主应用实例。
 app = FastAPI(title=settings.app_name)
 
+# 注册跨域中间件。
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
@@ -31,5 +36,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# 注册健康检查路由。
 app.include_router(health.router)
+
+# 将上传目录映射为静态文件访问路径。
 app.mount("/uploads", StaticFiles(directory=uploads_dir), name="uploads")
