@@ -1,0 +1,33 @@
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Python
+api/.venv/
+**/__pycache__/
+api/.pytest_cache/
+api/.ruff_cache/
+**/*.pyc
+**/*.pyo
+
+# Node
+web/node_modules/
+web/.next/
+web/out/
+
+# Uploads
+api/uploads/
+
+# Local runtime logs
+api/.logs/
+web/.logs/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
