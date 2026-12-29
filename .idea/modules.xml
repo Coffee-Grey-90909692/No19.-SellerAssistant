@@ -2,7 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/No19. SellerAssistant.iml" filepath="$PROJECT_DIR$/.idea/No19. SellerAssistant.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/no19-sellerassistant.iml" filepath="$PROJECT_DIR$/.idea/no19-sellerassistant.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/seller-assistant-api.iml" filepath="$PROJECT_DIR$/.idea/seller-assistant-api.iml" />
     </modules>
   </component>
 </project>
