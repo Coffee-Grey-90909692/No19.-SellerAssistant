@@ -747,7 +747,10 @@ class CompetitorMonitor(TimestampMixin, Base):
 
     # 指向最近一次快照；该字段与 snapshots 集合形成不同用途的关联。
     last_snapshot_id: Mapped[int | None] = mapped_column(
-        ForeignKey("competitor_monitor_snapshots.id")
+        ForeignKey(
+            "competitor_monitor_snapshots.id",
+            name="fk_competitor_monitors_last_snapshot_id",
+        )
     )
     note: Mapped[str | None] = mapped_column(Text)
 
