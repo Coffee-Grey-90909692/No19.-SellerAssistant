@@ -28,7 +28,7 @@ def login(
         db: SessionDep,
 ) -> dict:
     """
-    验证用户身份病返回访问 Token
+    验证用户身份并 返回访问 Token
     :param payload:
     :param db:
     :return:
